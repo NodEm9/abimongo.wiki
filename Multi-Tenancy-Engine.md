@@ -33,27 +33,30 @@ By default, Abimongo resolves from:
 Example:
 ```ts
 const tenantId = req.headers['x-tenant-id'];
+```
+
 Tenant Context
 A runtime object that stores the active tenant:
 
 ts
-Copy code
+
 {
   tenantId: "tenant-a"
 }
+
 This context is injected into:
 
-Models
+- Models
 
-Cache layers
+- Cache layers
 
-Query resolvers
+- Query resolvers
 
-Hooks
+- Hooks
 
-GraphQL schema builders
+- GraphQL schema builders
 
-CLI operations
+- CLI operations
 
 Tenant-Aware Database Routing
 Every model operation is transparently routed through a tenant layer:
