@@ -135,15 +135,15 @@ With the universal adapter system:
 
 - Context is unified across:
 
- - Express
+   - Express
 
- - Fastify
+   - Fastify
 
- - NestJS
+   - NestJS
 
- - Koa
+   - Koa
 
- - GraphQL servers
+   - GraphQL servers
 
 - Tenant extraction logic becomes pluggable
 
