@@ -35,7 +35,7 @@ Example:
 const tenantId = req.headers['x-tenant-id'];
 ```
 
-Tenant Context
+### **Tenant Context**
 
 A runtime object that stores the active tenant:
 
@@ -59,7 +59,7 @@ This context is injected into:
 
 - CLI operations
 
-Tenant-Aware Database Routing
+### **Tenant-Aware Database Routing**
 
 Every model operation is transparently routed through a tenant layer:
 
@@ -75,7 +75,7 @@ Models are automatically namespaced
 
 Hooks and cache operations are tenant-scoped
 
-Lifecycle of a Multi-Tenant Request
+### **Lifecycle of a Multi-Tenant Request**
 
 ```sql
 Incoming Request
@@ -102,7 +102,7 @@ app.post('/users', async (req, res) => {
 });
 ```
 
-Why This Matters
+### **Why This Matters**
 
 - Traditional ORMs require:
 
@@ -128,7 +128,7 @@ Benefits:
 
 - Extremely scalable for SaaS applications
 
-Multi-Tenancy in v2 (Adapters) 
+### **Multi-Tenancy in v2 (Adapters)** 
 With the universal adapter system:
 
 - Tenant resolution becomes framework-aware
@@ -155,7 +155,7 @@ const adapter = createExpressAdapter();
 const client = new AbimongoClient({ adapter });
 ```
 
-Safety Guarantees
+### **Safety Guarantees**
 Abimongo enforces:
 
 - Tenant isolation at the model level
@@ -168,7 +168,7 @@ Abimongo enforces:
 
 - Sanitized resolver middleware for GraphQL
 
-What’s Next
+### **What’s Next**
 Future improvements:
 
 - Multi-database tenant routing
