@@ -64,7 +64,6 @@ Tenant-Aware Database Routing
 Every model operation is transparently routed through a tenant layer:
 
 ```rust
-Copy code
 Model -> TenantContext -> ConnectionManager -> MongoDB
 ```
 
@@ -79,7 +78,6 @@ Hooks and cache operations are tenant-scoped
 Lifecycle of a Multi-Tenant Request
 
 ```sql
-Copy code
 Incoming Request
    ↓
 TenantResolver reads request → extract tenantId
@@ -106,77 +104,80 @@ app.post('/users', async (req, res) => {
 
 Why This Matters
 
-Traditional ORMs require:
+- Traditional ORMs require:
 
-Manual filtering
+- Manual filtering
 
-Repeated { tenantId } conditions
+- Repeated { tenantId } conditions
 
-Risk of cross-tenant leaks
+- Risk of cross-tenant leaks
 
-Complex query middleware
+- Complex query middleware
 
 Abimongo solves all of this automatically.
 
 Benefits:
-Zero boilerplate
 
-Guaranteed isolation
+- Zero boilerplate
 
-Safe query enforcement
+- Guaranteed isolation
 
-Works in REST + GraphQL
+- Safe query enforcement
 
-Extremely scalable for SaaS applications
+- Works in REST + GraphQL
 
-Multi-Tenancy in v2 (Adapters)
+- Extremely scalable for SaaS applications
+
+Multi-Tenancy in v2 (Adapters) 
 With the universal adapter system:
 
-Tenant resolution becomes framework-aware
+- Tenant resolution becomes framework-aware
 
-Context is unified across:
+- Context is unified across:
 
-Express
+ - Express
 
-Fastify
+ - Fastify
 
-NestJS
+ - NestJS
 
-Koa
+ - Koa
 
-GraphQL servers
+ - GraphQL servers
 
-Tenant extraction logic becomes pluggable
+- Tenant extraction logic becomes pluggable
 
 Example (future syntax):
 
-ts
-Copy code
+```ts
+
 const adapter = createExpressAdapter();
 const client = new AbimongoClient({ adapter });
+```
+
 Safety Guarantees
 Abimongo enforces:
 
-Tenant isolation at the model level
+- Tenant isolation at the model level
 
-Automatic enforcement of tenantId in queries
+- Automatic enforcement of tenantId in queries
 
-Tenant-scoped caching
+- Tenant-scoped caching
 
-Tenant-aware garbage collector
+- Tenant-aware garbage collector
 
-Sanitized resolver middleware for GraphQL
+- Sanitized resolver middleware for GraphQL
 
 What’s Next
 Future improvements:
 
-Multi-database tenant routing
+- Multi-database tenant routing
 
-Tenant pools (resource-limited sandboxes)
+- Tenant pools (resource-limited sandboxes)
 
-Tenant snapshot tools for backups & debugging
+- Tenant snapshot tools for backups & debugging
 
-Tenant-level activity analytics
+- Tenant-level activity analytics
 
 <div align="center">
 Next:
