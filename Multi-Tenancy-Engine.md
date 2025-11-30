@@ -36,13 +36,14 @@ const tenantId = req.headers['x-tenant-id'];
 ```
 
 Tenant Context
+
 A runtime object that stores the active tenant:
 
-ts
-
+```ts
 {
   tenantId: "tenant-a"
 }
+```
 
 This context is injected into:
 
@@ -59,11 +60,14 @@ This context is injected into:
 - CLI operations
 
 Tenant-Aware Database Routing
+
 Every model operation is transparently routed through a tenant layer:
 
-rust
+```rust
 Copy code
 Model -> TenantContext -> ConnectionManager -> MongoDB
+```
+
 The engine guarantees:
 
 Data only affects the active tenant
@@ -73,7 +77,8 @@ Models are automatically namespaced
 Hooks and cache operations are tenant-scoped
 
 Lifecycle of a Multi-Tenant Request
-sql
+
+```sql
 Copy code
 Incoming Request
    ↓
@@ -86,16 +91,21 @@ Abimongo Client attaches context to models
 All model operations become tenant-specific
    ↓
 Response returned
+```
+
 Example in Express:
 
-ts
+```ts
 Copy code
 app.post('/users', async (req, res) => {
   const tenant = req.context.tenantId;
   const user = await User.create({ name: "John", tenantId: tenant });
   res.send(user);
 });
+```
+
 Why This Matters
+
 Traditional ORMs require:
 
 Manual filtering
