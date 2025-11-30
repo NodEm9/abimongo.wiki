@@ -69,11 +69,11 @@ Model -> TenantContext -> ConnectionManager -> MongoDB
 
 The engine guarantees:
 
-Data only affects the active tenant
+- Data only affects the active tenant
 
-Models are automatically namespaced
+- Models are automatically namespaced
 
-Hooks and cache operations are tenant-scoped
+- Hooks and cache operations are tenant-scoped
 
 ### **Lifecycle of a Multi-Tenant Request**
 
